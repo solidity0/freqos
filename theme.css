@@ -142,3 +142,10 @@ body.dr-lock{overflow:hidden}
 .top .mu-btn.on{background:#ff5b1f;color:#16130f;border-color:#16130f}
 .top .mu-btn{--mu-slash-bg:#16130f}
 .top .social:empty{display:none}
+
+/* trait drop-down: a pasted-up poster strip, ink on paper with a blue riso offset, slightly crooked */
+.tv-sum{background:#fffaf0;color:var(--ink);border:2px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 var(--accent-2);transform:rotate(-.6deg);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px}
+.tv-sum-n{font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.08em;opacity:1;background:var(--accent);color:var(--ink);padding:4px 7px}
+.tv-sum::after{border:0;width:auto;height:auto;transform:none;content:'+';font:400 26px/1 Anton,Impact,sans-serif}
+.tv-more[open]>.tv-sum::after{content:'–';transform:none}
+.tv-more[open]>.tv-sum{transform:rotate(0);box-shadow:3px 3px 0 var(--accent)}
