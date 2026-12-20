@@ -22,7 +22,7 @@
   }
   function label(t, p) {
     const l = t.querySelector('.dr-label');
-    l.innerHTML = '<span class="nm">Freqo </span>#' + p.index + (p.one ? ' · 1/1' : '');
+    l.innerHTML = '<span class="nm">Freqo </span>#' + p.index;
     l.classList.toggle('one', p.one);
     t.setAttribute('aria-label', 'Freqo #' + p.index + ': view traits');
   }
@@ -81,7 +81,7 @@
     const sv = big.querySelector('svg'); if (sv) { sv.removeAttribute('width'); sv.removeAttribute('height'); sv.setAttribute('preserveAspectRatio', 'xMidYMid meet'); }
     box.querySelector('h3').textContent = 'Freqo #' + p.index;
     box.querySelector('h3').classList.toggle('one', p.one);
-    box.querySelector('.dr-name').textContent = G.characterName(p.index, seed) + (p.one ? ' · 1/1' : '');
+    box.querySelector('.dr-name').textContent = G.characterName(p.index, seed);
     const ul = box.querySelector('.dr-traits'); ul.innerHTML = '';
     Object.keys(LABELS).forEach((k) => {
       if (!(k in p.traits)) return;
@@ -91,7 +91,7 @@
       li.children[2].textContent = r; li.children[2].className = 'r ' + r;
       ul.appendChild(li);
     });
-    if (p.one) { const li = document.createElement('li'); li.innerHTML = '<span class="k">Tier</span><span class="v">1/1</span><span class="r legendary">one of one</span>'; ul.appendChild(li); }
+    // no Tier: 1/1 row (1/1 labels are not shown on the sites)
     box.hidden = false; document.body.classList.add('dr-lock');
     box.querySelector('.dr-x').focus();
   }
