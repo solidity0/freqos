@@ -1,5 +1,5 @@
 /* FREQOS hero: the Gen 1 gallery view: a wide grid of live, animated freqos in square tiles,
-   labelled like the generator ("Freqo #N · 1/1" in orange for one-of-ones). Tap a tile to see its traits. */
+   labelled like the generator ("Freqo #N"). Tap a tile to see its traits. */
 (function () {
   const G = window.ArtGen, art = document.getElementById('hero-art'), seed = WL.rnd() % 1000000;
   if (!document.querySelector('link[href*="Space+Mono"]')) {
@@ -23,7 +23,7 @@
   function label(t, p) {
     const l = t.querySelector('.dr-label');
     l.innerHTML = '<span class="nm">Freqo </span>#' + p.index;
-    l.classList.toggle('one', p.one);
+    l.classList.remove('one');
     t.setAttribute('aria-label', 'Freqo #' + p.index + ': view traits');
   }
   for (let i = 0; i < N; i++) {
@@ -80,7 +80,7 @@
     big.innerHTML = p.svg; big.setAttribute('aria-label', 'Freqo #' + p.index);
     const sv = big.querySelector('svg'); if (sv) { sv.removeAttribute('width'); sv.removeAttribute('height'); sv.setAttribute('preserveAspectRatio', 'xMidYMid meet'); }
     box.querySelector('h3').textContent = 'Freqo #' + p.index;
-    box.querySelector('h3').classList.toggle('one', p.one);
+    box.querySelector('h3').classList.remove('one');
     box.querySelector('.dr-name').textContent = G.characterName(p.index, seed);
     const ul = box.querySelector('.dr-traits'); ul.innerHTML = '';
     Object.keys(LABELS).forEach((k) => {
